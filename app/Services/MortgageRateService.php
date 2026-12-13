@@ -52,7 +52,9 @@ class MortgageRateService
 
             $values = [
                 'mortgage_rates_date' => $snapshot->source_date?->format('F j, Y') ?? $snapshot->captured_at->format('F j, Y'),
-                'mortgage_rates_table' => $this->emailTable(collect($snapshot->rates)->where('category', self::DEFAULT_CATEGORY)),
+                'mortgage_rates_table' => $this->emailTable(
+                    collect($snapshot->rates)->where('category', self::DEFAULT_CATEGORY)->where('term', 30)
+                ),
             ];
 
             foreach (collect($snapshot->rates)->where('category', self::DEFAULT_CATEGORY) as $row) {
@@ -65,17 +67,29 @@ class MortgageRateService
         });
     }
 
+    /**
+     * GoRealo-styled rates table (matches the existing campaign templates):
+     * Loan Type | Interest Rate | APR, BEST badge on the lowest rate.
+     */
     private function emailTable($rates): string
     {
-        $cell = 'padding:8px 12px;border-bottom:1px solid #e5e7eb;font-family:Arial,sans-serif;font-size:14px;';
-        $rows = $rates->map(fn ($row) => sprintf(
-            '<tr><td style="%s">%d-year</td><td style="%s">%s</td><td style="%s">%s%%</td><td style="%s">%s%%</td></tr>',
-            $cell, $row['term'], $cell, e($row['loanType']), $cell, number_format((float) $row['rate'], 2), $cell, number_format((float) $row['apr'], 2),
-        ))->implode('');
+        $head = 'padding:10px 16px;font-size:12px;font-weight:bold;color:#667085;text-transform:uppercase;letter-spacing:1px';
+        $cell = 'padding:12px 16px;font-size:15px;border-bottom:1px solid #e5eaf1';
+        $bestRate = $rates->min('rate');
 
-        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">'
-            . '<tr><th style="' . $cell . 'text-align:left;">Term</th><th style="' . $cell . 'text-align:left;">Loan type</th>'
-            . '<th style="' . $cell . 'text-align:left;">Rate</th><th style="' . $cell . 'text-align:left;">APR</th></tr>'
+        $rows = $rates->map(function ($row) use ($cell, $bestRate) {
+            $badge = (float) $row['rate'] === (float) $bestRate
+                ? ' <span style="display:inline-block;background:#0BFF56;color:#162849;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:3px;vertical-align:middle">BEST</span>'
+                : '';
+
+            return sprintf(
+                '<tr style="background:#f0fdf4"><td style="%s;color:#162849">%s%s</td><td style="%s;font-weight:bold;color:#15803d">%s%%</td><td style="%s;font-weight:bold;color:#003FDA">%s%%</td></tr>',
+                $cell, e($row['loanType']), $badge, $cell, number_format((float) $row['rate'], 3), $cell, number_format((float) $row['apr'], 3),
+            );
+        })->implode('');
+
+        return '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #e5eaf1;border-radius:8px;overflow:hidden">'
+            . '<tr style="background:#f4f6f9"><td style="' . $head . '">Loan Type</td><td style="' . $head . '">Interest Rate</td><td style="' . $head . '">APR</td></tr>'
             . $rows . '</table>';
     }
 }

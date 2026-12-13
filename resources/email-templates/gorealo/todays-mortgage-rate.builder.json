@@ -108,14 +108,23 @@
               "id": "cta-mortgage-rates",
               "name": "Primary CTA",
               "type": "button",
-              "props": { "url": "https://www.gorealo.com/", "size": "md", "text": "View today's rates on GoRealo", "align": "left", "paddingX": 24, "paddingY": 14, "textColor": "#ffffff", "borderRadius": "4px", "backgroundColor": "#003FDA" }
+              "props": { "url": "https://www.gorealo.com/", "size": "md", "text": "View today’s rates on GoRealo", "align": "left", "paddingX": 24, "paddingY": 14, "textColor": "#ffffff", "borderRadius": "4px", "backgroundColor": "#003FDA" }
             },
             {
-              "id": "w-mortgage-disclaimer",
+              "id": "w-app-badges",
               "name": "Text",
               "type": "rich_text",
               "props": {
-                "html": "<p style=\"font-size:13px;color:#667085;line-height:1.6;margin-top:14px\">Rates change daily and are shown for comparison only; they are not a rate lock or a loan offer. APR includes fees and points and is a better basis for comparing loans than the rate alone.</p>",
+                "html": "<p style=\"margin:0\"><a href=\"https://apps.apple.com/us/app/gorealo/id6753648823\" style=\"text-decoration:none\"><img src=\"https://app.gorealo.org/email-template-previews/gorealo/assets/badge-appstore.png\" alt=\"Download on the App Store\" width=\"150\" style=\"display:inline-block;width:150px;height:auto;border:0;border-radius:6px;vertical-align:middle\"></a>&nbsp;&nbsp;<a href=\"https://play.google.com/store/apps/details?id=com.gorealo\" style=\"text-decoration:none\"><img src=\"https://app.gorealo.org/email-template-previews/gorealo/assets/badge-play.png\" alt=\"Get it on Google Play\" width=\"150\" style=\"display:inline-block;width:150px;height:auto;border:0;border-radius:6px;vertical-align:middle\"></a></p>",
+                "align": "left"
+              }
+            },
+            {
+              "id": "w-mortgage-phone",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"font-size:13px;color:#667085;line-height:1.6\">Prefer to talk? Call <a href=\"tel:+18667139292\" style=\"color:#003FDA\">1-866-713-9292</a> or reply to this email.</p>",
                 "align": "left"
               }
             }
@@ -138,7 +147,7 @@
               "name": "Text",
               "type": "rich_text",
               "props": {
-                "html": "<p style=\"font-size:11px;line-height:1.7;color:#667085\">You are receiving this email because you subscribed to daily market updates from GoRealo. <a href=\"{{unsubscribe_url}}\" style=\"color:#667085\">Unsubscribe</a></p>",
+                "html": "<p style=\"font-size:11px;line-height:1.7;color:#667085\">GoRealo® is a DBA of Consumer Credit Services, LLC. NMLS #1070755 · Florida Mortgage Broker License #MBR1434.<br>5011 Gate Parkway Bldg 100, Suite 100, Jacksonville, FL 32256.<br>Equal Housing Opportunity. Credit, collateral, eligibility, and program terms apply.</p><p style=\"font-size:11px;line-height:1.7;color:#667085\"><a href=\"https://www.gorealo.com/privacy-policy/\" style=\"color:#003FDA\">Privacy</a> · <a href=\"{{unsubscribe_url}}\" style=\"color:#003FDA\">Unsubscribe</a></p>",
                 "align": "left"
               }
             }
