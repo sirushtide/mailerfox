@@ -126,6 +126,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->middleware('admin.access:admin.dashboard')
             ->name('dashboard');
 
+        Route::get('/mortgage-rates', [\App\Http\Controllers\Admin\MortgageRatesController::class, 'index'])->name('mortgage-rates.index');
+        Route::post('/mortgage-rates/update', [\App\Http\Controllers\Admin\MortgageRatesController::class, 'update'])->name('mortgage-rates.update');
+
         Route::post('/language', function (\Illuminate\Http\Request $request) {
             $locale = trim((string) $request->input('locale', ''));
 
@@ -1186,6 +1189,7 @@ Route::prefix('customer')->name('customer.')->group(function () {
 
     Route::middleware(['auth:customer', 'customer.active', 'customer.verified_if_required', 'workspace.context'])->group(function () {
         Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/mortgage-rates', [\App\Http\Controllers\Customer\MortgageRatesController::class, 'index'])->name('mortgage-rates.index');
         Route::post('/stop-impersonation', [CustomerAuthController::class, 'stopImpersonation'])->name('stop-impersonation');
         Route::post('/language', function (\Illuminate\Http\Request $request) {
             $locale = trim((string) $request->input('locale', ''));

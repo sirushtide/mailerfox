@@ -103,4 +103,9 @@ return [
         'api_key' => env('UNLAYER_API_KEY'),
         'project_id' => env('UNLAYER_PROJECT_ID'),
     ],
+
+    'mortgage_rates' => [
+        'url' => env('MORTGAGE_RATES_API_URL', 'https://backlink-fish.vercel.app/api/mortgage-rates'),
+        'key' => env('MORTGAGE_RATES_API_KEY'),
+    ],
 ];
