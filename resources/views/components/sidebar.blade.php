@@ -219,6 +219,13 @@
                                 <p class="font-normal leading-[22px] relative shrink-0 text-sm tracking-[-0.48px]">{{ __('Email Lists') }}</p>
                             </a>
 
+                            <a href="{{ route('admin.mortgage-rates.index') }}" class="flex gap-2.5 items-center relative w-full shrink-0 px-2.5 py-2 {{ request()->routeIs('admin.mortgage-rates.*') ? 'text-[var(--sidebar-nav-active-text)] bg-[var(--sidebar-nav-active-bg)]' : 'text-[var(--sidebar-nav-text)]' }} hover:bg-[var(--sidebar-nav-hover-bg)] hover:text-[var(--sidebar-nav-hover)] transition-colors">
+                                <div class="relative shrink-0 w-[16px] h-[16px]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+                                </div>
+                                <p class="font-normal leading-[22px] relative shrink-0 text-sm tracking-[-0.48px]">{{ __('Mortgage Rates') }}</p>
+                            </a>
+
                             @php
                                 $adminMenuUser = auth('admin')->user();
                                 $adminMenuIsSuper = $adminMenuUser && method_exists($adminMenuUser, 'isSuperAdmin') && $adminMenuUser->isSuperAdmin();
