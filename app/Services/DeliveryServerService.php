@@ -1391,7 +1391,7 @@ class DeliveryServerService
                     'encryption' => $encryption,
                     'username' => $server->username,
                     'password' => $server->password,
-                    'stream' => $this->smtpStreamOptions(),
+                    'stream' => $this->smtpStreamOptions($server),
                     'timeout' => $server->timeout ?? 30,
                 ]);
                 Config::set('mail.default', 'smtp');
@@ -1455,7 +1455,7 @@ class DeliveryServerService
                         'encryption' => $server->encryption ?? 'tls',
                         'username' => $server->username,
                         'password' => $server->password,
-                        'stream' => $this->smtpStreamOptions(),
+                        'stream' => $this->smtpStreamOptions($server),
                         'timeout' => $server->timeout ?? 30,
                     ]);
                     Config::set('mail.default', 'smtp');
@@ -1575,7 +1575,7 @@ class DeliveryServerService
                     'encryption' => $server->encryption ?? 'tls',
                     'username' => $apiKey,
                     'password' => $apiSecret,
-                    'stream' => $this->smtpStreamOptions(),
+                    'stream' => $this->smtpStreamOptions($server),
                     'timeout' => $server->timeout ?? 30,
                 ]);
                 Config::set('mail.default', 'smtp');
@@ -1727,12 +1727,17 @@ class DeliveryServerService
         return null;
     }
 
-    protected function smtpStreamOptions(): array
+    protected function smtpStreamOptions(DeliveryServer|string|null $server = null): array
     {
+        $host = $server instanceof DeliveryServer ? $server->hostname : (string) ($server ?? '');
+        $host = strtolower(trim($host));
+        $isLoopback = in_array($host, ['127.0.0.1', 'localhost', '::1'], true);
+
         return [
             'ssl' => [
                 'verify_peer' => (bool) env('MAIL_VERIFY_PEER', true),
-                'verify_peer_name' => (bool) env('MAIL_VERIFY_PEER_NAME', true),
+                // Loopback relays present a cert issued for a hostname, never for the IP.
+                'verify_peer_name' => $isLoopback ? false : (bool) env('MAIL_VERIFY_PEER_NAME', true),
                 'allow_self_signed' => (bool) env('MAIL_ALLOW_SELF_SIGNED', false),
             ],
         ];
@@ -1899,7 +1904,7 @@ class DeliveryServerService
                 'encryption' => $encryption,
                 'username' => $server->username,
                 'password' => $server->password,
-                'stream' => $this->smtpStreamOptions(),
+                'stream' => $this->smtpStreamOptions($server),
                 'timeout' => (int) ($server->timeout ?? 30),
             ]);
             Config::set('mail.default', 'smtp');
@@ -1923,7 +1928,7 @@ class DeliveryServerService
             'encryption' => $encryption,
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'stream' => $this->smtpStreamOptions(),
+            'stream' => $this->smtpStreamOptions($server),
             'timeout' => (int) env('MAIL_TIMEOUT', 30),
         ]);
         Config::set('mail.default', 'smtp');
@@ -2001,7 +2006,7 @@ class DeliveryServerService
                     'encryption' => $encryption,
                     'username' => $data['username'],
                     'password' => $data['password'],
-                    'stream' => $this->smtpStreamOptions(),
+                    'stream' => $this->smtpStreamOptions($data['hostname'] ?? null),
                     'timeout' => 30,
                 ]);
                 Config::set('mail.default', 'smtp');
@@ -2044,7 +2049,7 @@ class DeliveryServerService
                         'encryption' => $encryption,
                         'username' => $data['username'],
                         'password' => $data['password'],
-                        'stream' => $this->smtpStreamOptions(),
+                        'stream' => $this->smtpStreamOptions($data['hostname'] ?? null),
                         'timeout' => 30,
                     ]);
                     Config::set('mail.default', 'smtp');
@@ -2121,7 +2126,7 @@ class DeliveryServerService
                     'encryption' => $encryption,
                     'username' => $data['api_key'] ?? $data['username'],
                     'password' => $data['api_secret'] ?? $data['password'],
-                    'stream' => $this->smtpStreamOptions(),
+                    'stream' => $this->smtpStreamOptions($data['hostname'] ?? null),
                     'timeout' => 30,
                 ]);
                 Config::set('mail.default', 'smtp');
@@ -2202,7 +2207,7 @@ class DeliveryServerService
                 'username' => $deliveryServer->username,
                 'password' => $deliveryServer->password,
                 'encryption' => $encryption,
-                'stream' => $this->smtpStreamOptions(),
+                'stream' => $this->smtpStreamOptions($deliveryServer),
                 'timeout' => $deliveryServer->timeout ?? 30,
             ]);
 
