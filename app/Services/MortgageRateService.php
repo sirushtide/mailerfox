@@ -78,13 +78,15 @@ class MortgageRateService
         $bestRate = $rates->min('rate');
 
         $rows = $rates->map(function ($row) use ($cell, $bestRate) {
-            $badge = (float) $row['rate'] === (float) $bestRate
+            $isBest = (float) $row['rate'] === (float) $bestRate;
+            $badge = $isBest
                 ? ' <span style="display:inline-block;background:#0BFF56;color:#162849;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:3px;vertical-align:middle">BEST</span>'
                 : '';
+            $loanType = $row['loanType'] === 'USRDA' ? 'USDA' : $row['loanType'];
 
             return sprintf(
-                '<tr style="background:#f0fdf4"><td style="%s;color:#162849">%s%s</td><td style="%s;font-weight:bold;color:#15803d">%s%%</td><td style="%s;font-weight:bold;color:#003FDA">%s%%</td></tr>',
-                $cell, e($row['loanType']), $badge, $cell, number_format((float) $row['rate'], 3), $cell, number_format((float) $row['apr'], 3),
+                '<tr%s><td style="%s;color:#162849">%s%s</td><td style="%s;font-weight:bold;color:#15803d">%s%%</td><td style="%s;font-weight:bold;color:#003FDA">%s%%</td></tr>',
+                $isBest ? ' style="background:#f0fdf4"' : '', $cell, e($loanType), $badge, $cell, number_format((float) $row['rate'], 3), $cell, number_format((float) $row['apr'], 3),
             );
         })->implode('');
 
