@@ -1657,7 +1657,7 @@ class SendCampaignChunkJob implements ShouldQueue
     /**
      * Check if an exception is related to rate limiting/SMTP quotas.
      */
-    protected function isRateLimitError(\Exception $e): bool
+    protected function isRateLimitError(\Throwable $e): bool
     {
         $message = strtolower($e->getMessage());
 
