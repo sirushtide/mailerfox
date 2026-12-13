@@ -188,9 +188,20 @@ class PersonalizationService
 
         $pattern = '/(?<![a-zA-Z0-9_\/-])(' . implode('|', array_map('preg_quote', $availableKeys)) . ')(?![a-zA-Z0-9_\/-])/i';
 
-        return (string) preg_replace_callback($pattern, function ($match) use ($values) {
+        $callback = function ($match) use ($values) {
             $key = strtolower((string) ($match[1] ?? ''));
             return array_key_exists($key, $values) ? (string) $values[$key] : (string) ($match[0] ?? '');
-        }, $content);
+        };
+
+        // Only replace in text outside HTML tags, so attribute names/values
+        // (e.g. <meta name="viewport">) are never corrupted.
+        $parts = preg_split('/(<[^>]+>)/', $content, -1, PREG_SPLIT_DELIM_CAPTURE);
+        foreach ($parts as $i => $part) {
+            if ($i % 2 === 0) {
+                $parts[$i] = preg_replace_callback($pattern, $callback, $part);
+            }
+        }
+
+        return (string) implode('', $parts);
     }
 }
