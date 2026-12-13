@@ -139,12 +139,12 @@ class CampaignMailable extends Mailable
         }
         
         // Process HTML content
-        if ($spintaxService->hasSpintax($this->campaign->html_content)) {
+        if ($spintaxService->hasSpintax((string) ($this->campaign->html_content ?? ''))) {
             $this->campaign->html_content = $spintaxService->spin($this->campaign->html_content);
         }
         
         // Process plain text content
-        if ($spintaxService->hasSpintax($this->campaign->plain_text_content)) {
+        if ($spintaxService->hasSpintax((string) ($this->campaign->plain_text_content ?? ''))) {
             $this->campaign->plain_text_content = $spintaxService->spin($this->campaign->plain_text_content);
         }
     }
