@@ -1,0 +1,150 @@
+{
+  "meta": { "name": "Today's Mortgage Rate" },
+  "style": [],
+  "builder": "mailpurse",
+  "version": 1,
+  "sections": [
+    {
+      "id": "s-gorealo-brand",
+      "name": "GoRealo brand",
+      "style": { "gap": 12, "paddingY": 22, "maxWidthType": "full", "innerMaxWidth": 536, "backgroundType": "color", "backgroundColor": "#ffffff" },
+      "columns": [
+        {
+          "id": "c-gorealo-brand",
+          "name": "Content",
+          "spans": { "lg": 12, "md": 12, "base": 12 },
+          "widgets": [
+            {
+              "id": "w-mortgage-brand",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"margin:0\"><a href=\"https://www.gorealo.com/\"><img src=\"https://pemcerts.s3.us-east-1.amazonaws.com/gorealo-logo-lightmode.png\" alt=\"GoRealo\" width=\"154\" style=\"display:block;width:154px;max-width:100%;height:auto;border:0\"></a></p><p style=\"margin:10px 0 0;color:#667085;font-size:11px;letter-spacing:1.5px\">MORTGAGE OPTIONS, MADE CLEAR</p>",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-market-intro",
+      "name": "Market update intro",
+      "style": { "gap": 12, "paddingY": 22, "maxWidthType": "full", "innerMaxWidth": 536, "backgroundType": "color", "backgroundColor": "#f0f5ff" },
+      "columns": [
+        {
+          "id": "c-market-intro",
+          "name": "Content",
+          "spans": { "lg": 12, "md": 12, "base": 12 },
+          "widgets": [
+            {
+              "id": "w-mortgage-eyebrow",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"margin:0 0 12px;color:#003FDA;font-size:11px;font-weight:bold;letter-spacing:2px\">DAILY MARKET UPDATE</p>",
+                "align": "left"
+              }
+            },
+            {
+              "id": "h-mortgage-title",
+              "name": "Heading",
+              "type": "heading",
+              "props": { "text": "Today's mortgage rates", "align": "left", "color": "#162849", "level": 1, "fontSize": 22 }
+            },
+            {
+              "id": "w-mortgage-greeting",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"font-size:16px;line-height:1.7;color:#374151\">Hi {{first_name}}, here are today's purchase rates, refreshed {{mortgage_rates_date}}. 30-year FHA is currently <strong>{{mortgage_rate_30_fha}}</strong> ({{mortgage_apr_30_fha}} APR).</p>",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-rates",
+      "name": "Rates table",
+      "style": { "gap": 12, "paddingY": 22, "maxWidthType": "full", "innerMaxWidth": 536, "backgroundType": "color", "backgroundColor": "#ffffff" },
+      "columns": [
+        {
+          "id": "c-rates",
+          "name": "Content",
+          "spans": { "lg": 12, "md": 12, "base": 12 },
+          "widgets": [
+            {
+              "id": "h-mortgage-rates",
+              "name": "Heading",
+              "type": "heading",
+              "props": { "text": "Purchase rates by loan type", "align": "left", "color": "#162849", "level": 2, "fontSize": 18 }
+            },
+            {
+              "id": "w-mortgage-table",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<div>{{mortgage_rates_table}}</div><p style=\"font-size:15px;line-height:1.75;color:#374151;margin:12px 0 0\">These are our current posted rates, updated daily. Your actual rate depends on your credit profile and loan terms.</p>",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-primary-call-to-action",
+      "name": "Primary CTA",
+      "style": { "gap": 12, "paddingY": 22, "maxWidthType": "full", "innerMaxWidth": 536, "backgroundType": "color", "backgroundColor": "#ffffff" },
+      "columns": [
+        {
+          "id": "c-cta",
+          "name": "Content",
+          "spans": { "lg": 12, "md": 12, "base": 12 },
+          "widgets": [
+            {
+              "id": "cta-mortgage-rates",
+              "name": "Primary CTA",
+              "type": "button",
+              "props": { "url": "https://www.gorealo.com/", "size": "md", "text": "View today's rates on GoRealo", "align": "left", "paddingX": 24, "paddingY": 14, "textColor": "#ffffff", "borderRadius": "4px", "backgroundColor": "#003FDA" }
+            },
+            {
+              "id": "w-mortgage-disclaimer",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"font-size:13px;color:#667085;line-height:1.6;margin-top:14px\">Rates change daily and are shown for comparison only; they are not a rate lock or a loan offer. APR includes fees and points and is a better basis for comparing loans than the rate alone.</p>",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s-compliance-footer",
+      "name": "Compliance footer",
+      "style": { "gap": 12, "paddingY": 18, "maxWidthType": "full", "innerMaxWidth": 536, "backgroundType": "color", "backgroundColor": "#f8fafc" },
+      "columns": [
+        {
+          "id": "c-footer",
+          "name": "Content",
+          "spans": { "lg": 12, "md": 12, "base": 12 },
+          "widgets": [
+            {
+              "id": "w-mortgage-footer",
+              "name": "Text",
+              "type": "rich_text",
+              "props": {
+                "html": "<p style=\"font-size:11px;line-height:1.7;color:#667085\">You are receiving this email because you subscribed to daily market updates from GoRealo. <a href=\"{{unsubscribe_url}}\" style=\"color:#667085\">Unsubscribe</a></p>",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
