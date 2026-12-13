@@ -8,6 +8,16 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote')->hourly();
 
+Artisan::command('mortgage-rates:fetch', function () {
+    $snapshot = app(\App\Services\MortgageRateService::class)->refresh();
+    $this->info('Stored mortgage rates snapshot ' . $snapshot->id . ' with ' . count($snapshot->rates) . ' rates.');
+})->purpose('Fetch today\'s mortgage rates from the Backlink Fish API and store a snapshot');
+
+Schedule::command('mortgage-rates:fetch')
+    ->dailyAt('20:00')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping();
+
 // Schedule campaign auto-start (runs every minute)
 Schedule::command('campaigns:start-scheduled')
     ->everyMinute()

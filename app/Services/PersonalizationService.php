@@ -53,9 +53,23 @@ class PersonalizationService
         if ($replaceBareStandardTags) {
             $content = $this->replaceBareStandardTags($content, $standardValues);
         }
+        $content = $this->replaceMortgageRateTags($content);
 
         $custom = is_array($subscriber->custom_fields) ? $subscriber->custom_fields : [];
         return $this->replaceCustomFieldTags($content, $custom);
+    }
+
+    private function replaceMortgageRateTags(string $content): string
+    {
+        if (!str_contains($content, 'mortgage_')) {
+            return $content;
+        }
+
+        $values = app(MortgageRateService::class)->tagValues();
+
+        return (string) preg_replace_callback('/@?\{\{\s*(mortgage_[a-z0-9_]+)\s*\}\}/i', function ($m) use ($values) {
+            return $values[strtolower($m[1])] ?? $m[0];
+        }, $content);
     }
 
     public function personalizeForCampaignRecipient(string $content, CampaignRecipient $recipient, bool $replaceBareStandardTags = true): string
@@ -100,6 +114,7 @@ class PersonalizationService
         if ($replaceBareStandardTags) {
             $content = $this->replaceBareStandardTags($content, $standardValues);
         }
+        $content = $this->replaceMortgageRateTags($content);
 
         $meta = is_array($recipient->meta) ? $recipient->meta : [];
         $custom = (isset($meta['custom_fields']) && is_array($meta['custom_fields'])) ? $meta['custom_fields'] : [];
