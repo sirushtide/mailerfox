@@ -146,6 +146,9 @@ class PersonalizationService
 
     public function convertPlaceholdersToZeptoMergeTags(string $content, bool $replaceBareStandardTags = true): string
     {
+        // Mortgage rate tags are global (same for every recipient); resolve them
+        // here so Zepto never sees unknown merge tags.
+        $content = $this->replaceMortgageRateTags($content);
         $content = str_replace(
             ['{first_name}', '{last_name}', '{email}', '{full_name}', '{name}', '{unsubscribe_url}', '@{{first_name}}', '@{{last_name}}', '@{{email}}', '@{{full_name}}', '@{{name}}', '@{{unsubscribe_url}}'],
             ['{{first_name}}', '{{last_name}}', '{{email}}', '{{full_name}}', '{{full_name}}', '{{unsubscribe_url}}', '{{first_name}}', '{{last_name}}', '{{email}}', '{{full_name}}', '{{full_name}}', '{{unsubscribe_url}}'],
